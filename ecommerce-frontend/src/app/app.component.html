@@ -1,0 +1,14 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">🛒 E-Commerce</a>
+    <div class="navbar-nav">
+      <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a>
+      <a class="nav-link" routerLink="/inventory" routerLinkActive="active">Inventory</a>
+      <a class="nav-link" routerLink="/orders" routerLinkActive="active">Orders</a>
+    </div>
+  </div>
+</nav>
+<div class="container-fluid mt-4">
+  <router-outlet></router-outlet>
+</div>
+

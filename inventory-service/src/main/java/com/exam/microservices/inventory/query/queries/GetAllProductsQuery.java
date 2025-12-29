@@ -1,6 +1,5 @@
 package com.exam.microservices.inventory.query.queries;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -10,7 +9,6 @@ import lombok.NoArgsConstructor;
  */
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 public class GetAllProductsQuery {
     // Empty query - retrieves all products
 }

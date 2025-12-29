@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; background: #f5f5f5; }
+.status-available { background: #28a745; color: white; padding: 5px 10px; border-radius: 3px; }
+.status-out-of-stock { background: #dc3545; color: white; padding: 5px 10px; border-radius: 3px; }
+.status-pending { background: #ffc107; color: black; padding: 5px 10px; border-radius: 3px; }
+.status-validated { background: #17a2b8; color: white; padding: 5px 10px; border-radius: 3px; }
+.status-shipped { background: #007bff; color: white; padding: 5px 10px; border-radius: 3px; }
+.status-delivered { background: #28a745; color: white; padding: 5px 10px; border-radius: 3px; }
+.status-cancelled { background: #dc3545; color: white; padding: 5px 10px; border-radius: 3px; }
+
