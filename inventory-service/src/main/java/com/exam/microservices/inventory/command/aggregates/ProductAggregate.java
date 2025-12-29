@@ -150,9 +150,6 @@ public class ProductAggregate {
         this.updatedAt = event.getCreatedAt();
     }
 
-    /**
-     * Event Sourcing Handler for ProductUpdatedEvent
-     */
     @EventSourcingHandler
     public void on(ProductUpdatedEvent event) {
         log.info("Applying ProductUpdatedEvent for product ID: {}", event.getId());
@@ -165,16 +162,12 @@ public class ProductAggregate {
         this.updatedAt = event.getUpdatedAt();
     }
 
-    /**
-     * Event Sourcing Handler for StockUpdatedEvent
-     */
     @EventSourcingHandler
     public void on(StockUpdatedEvent event) {
         log.info("Applying StockUpdatedEvent for product ID: {}", event.getProductId());
         this.quantity = event.getQuantity();
         this.updatedAt = event.getUpdatedAt();
 
-        // Update status based on quantity
         if (this.quantity == 0) {
             this.status = ProductStatus.OUT_OF_STOCK;
         } else if (this.quantity > 0 && this.status == ProductStatus.OUT_OF_STOCK) {
@@ -182,13 +175,9 @@ public class ProductAggregate {
         }
     }
 
-    /**
-     * Event Sourcing Handler for ProductDeletedEvent
-     */
     @EventSourcingHandler
     public void on(ProductDeletedEvent event) {
         log.info("Applying ProductDeletedEvent for product ID: {}", event.getId());
-        // Mark aggregate as deleted
         AggregateLifecycle.markDeleted();
     }
 }

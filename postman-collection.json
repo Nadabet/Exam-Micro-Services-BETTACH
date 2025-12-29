@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "Microservices CQRS - Exam Final",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Inventory Service",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8080/api/inventory/commands/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop Dell XPS 15\",\n  \"description\": \"High performance laptop with Intel i7\",\n  \"price\": 1299.99,\n  \"quantity\": 50,\n  \"status\": \"AVAILABLE\",\n  \"categoryId\": \"cat-electronics\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8080/api/inventory/commands/products/{{productId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop Dell XPS 15 Updated\",\n  \"description\": \"Updated description\",\n  \"price\": 1199.99,\n  \"quantity\": 45,\n  \"status\": \"AVAILABLE\",\n  \"categoryId\": \"cat-electronics\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8080/api/inventory/commands/products/{{productId}}/stock",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/inventory/queries/products"
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/inventory/queries/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Get Products By Category",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/inventory/queries/products/category/cat-electronics"
+          }
+        },
+        {
+          "name": "Get Products By Status",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/inventory/queries/products/status/AVAILABLE"
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8080/api/inventory/commands/products/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Service",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8080/api/orders/commands/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"cust-001\",\n  \"deliveryDate\": \"2025-02-15\",\n  \"deliveryAddress\": \"123 Main Street, Paris, France\",\n  \"orderLines\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 2,\n      \"unitPrice\": 1299.99,\n      \"discount\": 10.0\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Validate Order",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:8080/api/orders/commands/orders/{{orderId}}/validate"
+          }
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:8080/api/orders/commands/orders/{{orderId}}/cancel?reason=Customer request"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "productId", "value": ""},
+    {"key": "orderId", "value": ""}
+  ]
+}
+
